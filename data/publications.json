@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "source": "OpenAlex (ORCID 0000-0001-9347-7251)",
  "items": [
   {
@@ -478,7 +478,7 @@
    "type": "article",
    "url": "https://doi.org/10.18637/jss.v105.i01",
    "oa_url": "https://www.jstatsoft.org/index.php/jss/article/download/v105i01/4418",
-   "citations": 18,
+   "citations": 16,
    "topic": "Statistical Methods and Inference",
    "themes": [
     "sparse",
@@ -506,7 +506,7 @@
    "type": "article",
    "url": "https://doi.org/10.1177/1471082x231181734",
    "oa_url": null,
-   "citations": 1,
+   "citations": 2,
    "topic": "Statistical Methods and Inference",
    "themes": [
     "quantile"
@@ -557,7 +557,7 @@
    "type": "article",
    "url": "https://doi.org/10.1016/j.csda.2022.107471",
    "oa_url": null,
-   "citations": 11,
+   "citations": 13,
    "topic": "Advanced Statistical Methods and Models",
    "themes": [
     "quantile"
@@ -680,7 +680,7 @@
    "type": "article",
    "url": "https://doi.org/10.1177/1471082x211036517",
    "oa_url": "https://hdl.handle.net/11568/1126134",
-   "citations": 12,
+   "citations": 13,
    "topic": "Advanced Statistical Methods and Models",
    "themes": [
     "quantile"
@@ -729,7 +729,7 @@
    "year": 2020,
    "type": "article",
    "url": "https://doi.org/10.1016/j.jaci.2020.07.029",
-   "oa_url": "http://www.jacionline.org/article/S0091674920311040/pdf",
+   "oa_url": "https://www.jacionline.org/article/S0091674920311040/pdf",
    "citations": 5,
    "topic": "Asthma and respiratory diseases",
    "themes": [
@@ -860,7 +860,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/jbg.12476",
    "oa_url": "http://hdl.handle.net/10447/405944",
-   "citations": 44,
+   "citations": 45,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -933,7 +933,7 @@
    "year": 2020,
    "type": "article",
    "url": "https://doi.org/10.1007/s11222-020-09945-7",
-   "oa_url": "https://link.springer.com/content/pdf/10.1007/s11222-020-09945-7.pdf",
+   "oa_url": "https://arxiv.org/pdf/1910.12775",
    "citations": 7,
    "topic": "Statistical Methods and Inference",
    "themes": [
@@ -1005,7 +1005,7 @@
    "type": "article",
    "url": "https://doi.org/10.1177/1471082x19825523",
    "oa_url": "https://iris.unipa.it/bitstream/10447/347847/2/SMJ825523.pdf",
-   "citations": 10,
+   "citations": 11,
    "topic": "Statistical Methods and Inference",
    "themes": [
     "sparse",
@@ -1040,7 +1040,7 @@
    "type": "article",
    "url": "https://doi.org/10.1186/s13052-019-0603-4",
    "oa_url": "https://ijponline.biomedcentral.com/track/pdf/10.1186/s13052-019-0603-4",
-   "citations": 8,
+   "citations": 7,
    "topic": "Asthma and respiratory diseases",
    "themes": [
     "genomics",
@@ -1089,7 +1089,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/jbg.12422",
    "oa_url": null,
-   "citations": 18,
+   "citations": 17,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1130,7 +1130,7 @@
    "doi": "10.1111/age.12887",
    "title": "Genome‐wide analyses reveal the regions involved in the phenotypic diversity in Sicilian pigs",
    "authors": [
-    "E. D’Alessandro",
+    "Enrico D’Alessandro",
     "Gianluca Sottile",
     "Maria Teresa Sardina",
     "Andrea Criscione",
@@ -1318,7 +1318,7 @@
    "type": "article",
    "url": "https://doi.org/10.1177/0962280219842890",
    "oa_url": null,
-   "citations": 36,
+   "citations": 39,
    "topic": "Statistical Methods and Inference",
    "themes": [
     "sparse"
@@ -1475,7 +1475,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/age.12634",
    "oa_url": null,
-   "citations": 157,
+   "citations": 159,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1544,7 +1544,7 @@
    "type": "article",
    "url": "https://doi.org/10.1186/s12711-017-0360-z",
    "oa_url": "https://gsejournal.biomedcentral.com/track/pdf/10.1186/s12711-017-0360-z",
-   "citations": 184,
+   "citations": 183,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
