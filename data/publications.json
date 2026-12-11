@@ -49,6 +49,30 @@
    "links": []
   },
   {
+   "id": "10.1080/10618600.2026.2756975",
+   "doi": "10.1080/10618600.2026.2756975",
+   "title": "Gaussian Graphical Models for Partially Observed Multivariate Functional Data",
+   "authors": [
+    "Marco Borriero",
+    "Luigi Augugliaro",
+    "Gianluca Sottile",
+    "Veronica Vinciotti"
+   ],
+   "venue": "Journal of Computational and Graphical Statistics",
+   "year": 2026,
+   "type": "article",
+   "url": "https://doi.org/10.1080/10618600.2026.2756975",
+   "oa_url": "https://arxiv.org/pdf/2511.06445",
+   "citations": 0,
+   "topic": "Statistical Methods and Inference",
+   "themes": [
+    "graphical",
+    "functional"
+   ],
+   "selected": true,
+   "links": []
+  },
+  {
    "id": "10.1007/s10462-026-11536-3",
    "doi": "10.1007/s10462-026-11536-3",
    "title": "Machine learning approaches for asthma exacerbation predictions: a systematic review",
@@ -940,7 +964,7 @@
     "sparse",
     "graphical"
    ],
-   "selected": true,
+   "selected": false,
    "links": []
   },
   {
@@ -1011,7 +1035,7 @@
     "sparse",
     "quantile"
    ],
-   "selected": true,
+   "selected": false,
    "links": [
     {
      "label": "qrcmNP",
@@ -1117,7 +1141,7 @@
    "type": "article",
    "url": "https://doi.org/10.1371/journal.pone.0215204",
    "oa_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0215204&type=printable",
-   "citations": 52,
+   "citations": 53,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1323,7 +1347,7 @@
    "themes": [
     "sparse"
    ],
-   "selected": true,
+   "selected": false,
    "links": [
     {
      "label": "islasso",
@@ -1374,7 +1398,7 @@
    "type": "article",
    "url": "https://doi.org/10.2174/1567205015666180702111110",
    "oa_url": null,
-   "citations": 26,
+   "citations": 25,
    "topic": "Cerebrovascular and genetic disorders",
    "themes": [
     "genomics",
@@ -1402,7 +1426,7 @@
     "quantile",
     "functional"
    ],
-   "selected": true,
+   "selected": false,
    "links": [
     {
      "label": "clustEff",
@@ -1475,7 +1499,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/age.12634",
    "oa_url": null,
-   "citations": 135,
+   "citations": 119,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
