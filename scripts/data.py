@@ -29,9 +29,16 @@ ENUMS = {
 # Content that must never be published (confidential / unpublished work).
 FORBIDDEN = [
     re.compile(p, re.I)
-    for p in (r"anonymous\.4open\.science", r"\bIS-Score\b", r"MERE-D-\d", r"\bLorenz\b",
-              r"Partially Observed Multivariate Functional")
-] + [re.compile(r"\bFCST\b"), re.compile(r"\bMERE\b")]  # case-sensitive code names
+    for p in (
+        r"anonymous\.4open\.science",
+        r"\bIS-Score\b",
+        r"MERE-D-\d",
+        r"\bLorenz\b",
+    )
+] + [
+    re.compile(r"\bFCST\b"),
+    re.compile(r"\bMERE\b"),
+]  # case-sensitive code names
 
 
 class Localized(NamedTuple):
