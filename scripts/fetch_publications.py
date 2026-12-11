@@ -1,8 +1,8 @@
 """Refresh data/publications.json from OpenAlex (works linked to the ORCID iD).
 
-Safe by design: if the API cannot be reached the previous file is kept untouched.
-Manual corrections live in data/publications.overrides.yml.
-Optional: set OPENALEX_MAILTO (repository secret/variable) to use OpenAlex's polite pool.
+If acquisition fails, keep the previous file untouched. Manual customizations
+live in data/publications.overrides.yml. Optional environment variables:
+OPENALEX_API_KEY (recommended) and OPENALEX_MAILTO.
 """
 from __future__ import annotations
 
@@ -12,7 +12,9 @@ import html
 import json
 import os
 import re
+import stat
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -22,21 +24,22 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 ORCID = "0000-0001-9347-7251"
 OPENALEX_URL = "https://api.openalex.org/works"
-UA = "academic-website publication refresher (+https://github.com/gianluca-sottile/academic-website)"
+UA = "personal-website publication refresher (+https://github.com/gianluca-sottile/personal-website)"
 
 TYPE_MAP = {"article": "article", "review": "article", "letter": "article",
             "book-chapter": "chapter", "conference-paper": "proceedings",
             "proceedings-article": "proceedings", "book": "book"}
 EXCLUDED_DOI_PREFIXES = ("10.6084/", "10.5281/", "10.32614/", "10.48550/", "10.1101/", "10.2139/", "10.5194/egusphere")
-SHRINK_LIMIT = 0.8  # refuse to overwrite if the list loses more than 20% of its items
+SHRINK_LIMIT = 0.8
 TYPE_RANK = {"article": 0, "proceedings": 1, "chapter": 2, "book": 3}
+PER_PAGE = 100
 
 
 def norm_title(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
 
-SUBSCRIPT = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+SUBSCRIPT = str.maketrans("0123456789", "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089")
 
 
 def clean_title(raw: str) -> str:
@@ -102,7 +105,7 @@ def _better(a: dict, b: dict) -> dict:
 
 
 def dedupe(items: list[dict]) -> list[dict]:
-    """Merge by DOI first; merge by title only when one of the two records has no DOI."""
+    """Merge by DOI first; merge by title only when one record has no DOI."""
     by_doi: dict[str, dict] = {}
     no_doi: list[dict] = []
     for p in items:
@@ -150,37 +153,108 @@ def process(works: list[dict], overrides: dict, themes_cfg: list[dict]) -> list[
 
 
 def fetch_openalex(orcid: str, session: requests.Session, retries: int = 3) -> list[dict]:
-    works, cursor = [], "*"
-    mailto = os.environ.get("OPENALEX_MAILTO")
-    while cursor:
-        params = {"filter": f"author.orcid:{orcid}", "per_page": 200, "cursor": cursor}
+    """Retrieve all matching works using ordinary page-based pagination."""
+    if retries < 1:
+        raise ValueError("retries must be at least 1")
+
+    works: list[dict] = []
+    seen: set[str] = set()
+    page = 1
+    total = None
+    mailto = os.environ.get("OPENALEX_MAILTO", "").strip()
+    api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
+    # Use the authorization header so the key is not included in URLs/logs.
+    if api_key:
+        session.headers["Authorization"] = f"Bearer {api_key}"
+
+    while True:
+        params = {
+            "filter": f"authorships.author.orcid:{orcid}",
+            "per_page": PER_PAGE,
+            "page": page,
+            "sort": "publication_date:desc",
+        }
         if mailto:
             params["mailto"] = mailto
+
         for attempt in range(retries):
             try:
                 r = session.get(OPENALEX_URL, params=params, timeout=20)
                 r.raise_for_status()
+                data = r.json()
                 break
-            except requests.RequestException:
-                if attempt == retries - 1:
+            except (requests.RequestException, ValueError) as exc:
+                response = getattr(exc, "response", None)
+                status = response.status_code if response is not None else None
+                if status in (400, 401, 403, 404) or attempt == retries - 1:
                     raise
-                time.sleep(2 ** attempt)
-        page = r.json()
-        works.extend(page.get("results", []))
-        cursor = (page.get("meta") or {}).get("next_cursor")
-    return works
+                delay = 2 ** attempt
+                if response is not None:
+                    retry_after = response.headers.get("Retry-After", "")
+                    if retry_after.isdigit():
+                        delay = max(delay, min(int(retry_after), 60))
+                time.sleep(delay)
+
+        if not isinstance(data, dict):
+            raise ValueError("Invalid OpenAlex response")
+        meta = data.get("meta")
+        results = data.get("results")
+        if not isinstance(meta, dict) or not isinstance(results, list):
+            raise ValueError("OpenAlex response lacks meta or results")
+        count = meta.get("count")
+        if type(count) is not int or count < 0:
+            raise ValueError("Invalid OpenAlex result count")
+        if total is None:
+            total = count
+            if total > 10000:
+                raise ValueError("More than 10000 results: cursor pagination required")
+        elif count != total:
+            raise ValueError("OpenAlex result count changed during pagination")
+
+        for work in results:
+            if not isinstance(work, dict) or not isinstance(work.get("id"), str) or not work["id"]:
+                raise ValueError("Invalid OpenAlex work record")
+            if work["id"] in seen:
+                raise ValueError("Duplicate OpenAlex work across results; incomplete pagination possible")
+            seen.add(work["id"])
+        works.extend(results)
+        if len(works) > total:
+            raise ValueError("OpenAlex returned more records than expected")
+        if len(works) == total:
+            return works
+        if not results or len(results) != PER_PAGE:
+            raise ValueError("Incomplete OpenAlex response")
+        page += 1
 
 
-def write_if_changed(path: Path, items: list[dict]) -> bool:
+def write_if_changed(path: Path, items: list[dict], *, strict: bool = False) -> bool:
     payload = {"updated": dt.date.today().isoformat(), "source": f"OpenAlex (ORCID {ORCID})", "items": items}
     if path.exists():
         old = json.loads(path.read_text(encoding="utf-8"))
         if old.get("items") == items:
             return False
         if len(items) < SHRINK_LIMIT * len(old.get("items", [])):
-            print(f"WARNING: list would shrink from {len(old['items'])} to {len(items)} items; keeping the previous file", file=sys.stderr)
+            message = f"list would shrink from {len(old['items'])} to {len(items)} items; keeping the previous file"
+            if strict:
+                raise ValueError(message)
+            print(f"WARNING: {message}", file=sys.stderr)
             return False
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    # Write in the same directory, then replace atomically.
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=f".{path.name}.", suffix=".tmp", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+            tmp.write(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        tmp_path.chmod(mode)
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
     return True
 
 
@@ -191,28 +265,38 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--profile", default=str(ROOT / "data" / "profile.yml"))
     ap.add_argument("--from-file", help="use a saved OpenAlex response instead of the API")
     ap.add_argument("--retries", type=int, default=3)
+    ap.add_argument("--strict", action="store_true", help="return a nonzero exit code when refresh is blocked")
     args = ap.parse_args(argv)
+    if args.retries < 1:
+        ap.error("--retries must be at least 1")
 
     ov_path = Path(args.overrides)
-    overrides = (yaml.safe_load(ov_path.read_text()) or {}) if ov_path.exists() else {}
-    profile = yaml.safe_load(Path(args.profile).read_text()) or {}
+    overrides = (yaml.safe_load(ov_path.read_text(encoding="utf-8")) or {}) if ov_path.exists() else {}
+    profile = yaml.safe_load(Path(args.profile).read_text(encoding="utf-8")) or {}
     themes_cfg = profile.get("research_themes", [])
 
     if args.from_file:
-        works = json.loads(Path(args.from_file).read_text())["results"]
+        works = json.loads(Path(args.from_file).read_text(encoding="utf-8"))["results"]
     else:
-        session = requests.Session()
-        session.headers["User-Agent"] = UA
         try:
-            works = fetch_openalex(ORCID, session, args.retries)
+            with requests.Session() as session:
+                session.headers["User-Agent"] = UA
+                works = fetch_openalex(ORCID, session, args.retries)
         except (requests.RequestException, ValueError) as exc:
-            print(f"WARNING: OpenAlex unreachable ({exc}); keeping previous publications.json", file=sys.stderr)
-            return 0
+            print(f"WARNING: OpenAlex refresh failed ({exc}); keeping previous publications.json", file=sys.stderr)
+            return 1 if args.strict else 0
     if not works:
         print("WARNING: no works returned; keeping previous publications.json", file=sys.stderr)
-        return 0
+        return 1 if args.strict else 0
     items = process(works, overrides, themes_cfg)
-    changed = write_if_changed(Path(args.out), items)
+    if not items:
+        print("WARNING: no publications after processing; keeping previous publications.json", file=sys.stderr)
+        return 1 if args.strict else 0
+    try:
+        changed = write_if_changed(Path(args.out), items, strict=args.strict)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     print(f"{len(items)} publications ({'updated' if changed else 'unchanged'})")
     return 0
 

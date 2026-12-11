@@ -17,7 +17,8 @@ jobs:
       - name: Publications (OpenAlex, ORCID 0000-0001-9347-7251)
         env:
           OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
-        run: python scripts/fetch_publications.py
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/fetch_publications.py --strict
       - name: R packages (CRAN + GitHub)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
