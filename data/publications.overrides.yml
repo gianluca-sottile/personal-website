@@ -39,5 +39,4 @@ links:
     - {label: cglasso, url: "https://cran.r-project.org/package=cglasso"}
 extra: []
 # Lavori in corso da non mostrare finché non sono pubblicati (espressioni sul titolo)
-exclude_titles:
-  - "Partially Observed Multivariate Functional"
+exclude_titles: []
