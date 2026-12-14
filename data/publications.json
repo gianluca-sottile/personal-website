@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "source": "OpenAlex (ORCID 0000-0001-9347-7251)",
  "items": [
   {
@@ -657,7 +657,7 @@
    "type": "article",
    "url": "https://doi.org/10.1007/s00477-021-02028-7",
    "oa_url": "https://link.springer.com/content/pdf/10.1007/s00477-021-02028-7.pdf",
-   "citations": 24,
+   "citations": 25,
    "topic": "Precipitation Measurement and Analysis",
    "themes": [
     "health-env"
@@ -1064,7 +1064,7 @@
    "type": "article",
    "url": "https://doi.org/10.1186/s13052-019-0603-4",
    "oa_url": "https://ijponline.biomedcentral.com/track/pdf/10.1186/s13052-019-0603-4",
-   "citations": 5,
+   "citations": 6,
    "topic": "Asthma and respiratory diseases",
    "themes": [
     "genomics",
@@ -1599,6 +1599,29 @@
    "themes": [
     "sparse",
     "genomics"
+   ],
+   "selected": false,
+   "links": []
+  },
+  {
+   "id": "oa-score-inference-in-lasso-regression",
+   "doi": null,
+   "title": "Score inference in LASSO regression",
+   "authors": [
+    "Giovanna Cilluffo",
+    "Gianluca Sottile",
+    "Stefania La Grutta",
+    "Vito M. R. Muggeo"
+   ],
+   "venue": "",
+   "year": 2017,
+   "type": "proceedings",
+   "url": "https://hdl.handle.net/20.500.14243/374023",
+   "oa_url": null,
+   "citations": 0,
+   "topic": "Statistical Methods and Inference",
+   "themes": [
+    "sparse"
    ],
    "selected": false,
    "links": []
