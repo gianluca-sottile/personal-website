@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "source": "OpenAlex (ORCID 0000-0001-9347-7251)",
  "items": [
   {
@@ -94,6 +94,29 @@
     "health-env"
    ],
    "selected": true,
+   "links": []
+  },
+  {
+   "id": "10.1016/j.marenvres.2026.108633",
+   "doi": "10.1016/j.marenvres.2026.108633",
+   "title": "Substrate architecture influences recruit abundance and informs restoration substrate design in the Mediterranean reef-building gastropod Dendropoma cristatum",
+   "authors": [
+    "Sílvia Chemello",
+    "Gianluca Sottile",
+    "Eleonora Curcuraci",
+    "Renato Chemello"
+   ],
+   "venue": "Marine Environmental Research",
+   "year": 2026,
+   "type": "article",
+   "url": "https://doi.org/10.1016/j.marenvres.2026.108633",
+   "oa_url": "https://www.sciencedirect.com/science/article/pii/S0141113626008020/pdf",
+   "citations": 0,
+   "topic": "Marine Biology and Ecology Research",
+   "themes": [
+    "health-env"
+   ],
+   "selected": false,
    "links": []
   },
   {
@@ -348,7 +371,7 @@
    "type": "article",
    "url": "https://doi.org/10.1007/s10651-024-00610-0",
    "oa_url": "https://link.springer.com/content/pdf/10.1007/s10651-024-00610-0.pdf",
-   "citations": 6,
+   "citations": 7,
    "topic": "Air Quality and Health Impacts",
    "themes": [
     "health-env"
@@ -376,7 +399,7 @@
    "type": "article",
    "url": "https://doi.org/10.3389/fgene.2024.1376883",
    "oa_url": "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2024.1376883/pdf",
-   "citations": 3,
+   "citations": 4,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -400,7 +423,7 @@
    "type": "article",
    "url": "https://doi.org/10.1016/j.jveb.2024.03.006",
    "oa_url": null,
-   "citations": 2,
+   "citations": 3,
    "topic": "Injury Epidemiology and Prevention",
    "themes": [
     "health-env"
@@ -581,7 +604,7 @@
    "type": "article",
    "url": "https://doi.org/10.1016/j.csda.2022.107471",
    "oa_url": null,
-   "citations": 13,
+   "citations": 14,
    "topic": "Advanced Statistical Methods and Models",
    "themes": [
     "quantile"
@@ -634,7 +657,7 @@
    "type": "article",
    "url": "https://doi.org/10.1016/j.ecolind.2022.109358",
    "oa_url": "https://doi.org/10.1016/j.ecolind.2022.109358",
-   "citations": 18,
+   "citations": 21,
    "topic": "Marine Biology and Ecology Research",
    "themes": [
     "health-env"
@@ -678,7 +701,7 @@
     "Giovanna Cilluffo",
     "Rosolino M. Camarda"
    ],
-   "venue": "Journal of Parkinson s Disease",
+   "venue": "Journal of Parkinson's Disease",
    "year": 2021,
    "type": "article",
    "url": "https://doi.org/10.3233/jpd-202488",
@@ -704,7 +727,7 @@
    "type": "article",
    "url": "https://doi.org/10.1177/1471082x211036517",
    "oa_url": "https://hdl.handle.net/11568/1126134",
-   "citations": 13,
+   "citations": 14,
    "topic": "Advanced Statistical Methods and Models",
    "themes": [
     "quantile"
@@ -905,7 +928,7 @@
    "year": 2020,
    "type": "article",
    "url": "https://doi.org/10.1080/02664763.2020.1845624",
-   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9041684/",
+   "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9041684/pdf/CJAS_49_1845624.pdf",
    "citations": 7,
    "topic": "Educational Outcomes and Influences",
    "themes": [
@@ -925,7 +948,7 @@
     "Slim Ben Jemaa",
     "Gianluca Sottile",
     "Rosalia Di Gerlando",
-    "O. Cortés",
+    "Oscar Cortés",
     "Gabriele Senczuk",
     "Baldassare Portolano",
     "Fabio Pilla",
@@ -1132,7 +1155,7 @@
     "Marco Tolone",
     "Baldassare Portolano",
     "Gianluca Sottile",
-    "A. Bagnato",
+    "Alessandro Bagnato",
     "Maria Giuseppina Strillacci",
     "Maria Teresa Sardina"
    ],
@@ -1169,7 +1192,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/age.12887",
    "oa_url": "https://iris.unipa.it/bitstream/10447/390548/13/AnGen-19-09-0287_Proof_hi.pdf",
-   "citations": 18,
+   "citations": 19,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1499,7 +1522,7 @@
    "type": "article",
    "url": "https://doi.org/10.1111/age.12634",
    "oa_url": null,
-   "citations": 119,
+   "citations": 121,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1568,7 +1591,7 @@
    "type": "article",
    "url": "https://doi.org/10.1186/s12711-017-0360-z",
    "oa_url": "https://gsejournal.biomedcentral.com/track/pdf/10.1186/s12711-017-0360-z",
-   "citations": 157,
+   "citations": 159,
    "topic": "Genetic and phenotypic traits in livestock",
    "themes": [
     "genomics"
@@ -1616,7 +1639,7 @@
    "venue": "",
    "year": 2017,
    "type": "proceedings",
-   "url": "https://hdl.handle.net/20.500.14243/374023",
+   "url": "https://iris.cnr.it/handle/20.500.14243/374023",
    "oa_url": null,
    "citations": 0,
    "topic": "Statistical Methods and Inference",
