@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "source": "OpenAlex (ORCID 0000-0001-9347-7251)",
  "items": [
   {
@@ -30,7 +30,7 @@
    "authors": [
     "Davide Ciro Pinello",
     "Gianluca Sottile",
-    "Angelo Mineo",
+    "Angelo Marcello Mineo",
     "Salvatore Mastrangelo",
     "Luigi Augugliaro",
     "Alberto Cesarani"
@@ -88,7 +88,7 @@
    "type": "article",
    "url": "https://doi.org/10.1007/s10462-026-11536-3",
    "oa_url": "https://link.springer.com/content/pdf/10.1007/s10462-026-11536-3.pdf",
-   "citations": 3,
+   "citations": 4,
    "topic": "Asthma and respiratory diseases",
    "themes": [
     "health-env"
@@ -131,7 +131,7 @@
     "Luigi Augugliaro",
     "Valeria Vitelli"
    ],
-   "venue": "Contributions to statistics",
+   "venue": "Contributions to Statistics",
    "year": 2025,
    "type": "proceedings",
    "url": "https://doi.org/10.1007/978-3-031-92383-8_27",
@@ -341,7 +341,7 @@
    "year": 2025,
    "type": "proceedings",
    "url": "https://doi.org/10.1007/978-3-031-95995-0_77",
-   "oa_url": "https://hdl.handle.net/10447/683770",
+   "oa_url": "https://iris.unipa.it/bitstream/10447/683770/3/978-3-031-95995-0.pdf",
    "citations": 2,
    "topic": "Energy Load and Power Forecasting",
    "themes": [
@@ -629,7 +629,7 @@
     "Andrea Consiglio",
     "Mariano Porcu"
    ],
-   "venue": "UNIPA Springer series",
+   "venue": "UNIPA Springer Series",
    "year": 2022,
    "type": "chapter",
    "url": "https://doi.org/10.1007/978-3-030-88622-6_3",
@@ -1183,7 +1183,7 @@
     "Andrea Criscione",
     "Salvatore Bordonaro",
     "Anna Maria Sutera",
-    "Alessandro Zumbo",
+    "Alessandro ZUMBO",
     "Baldassare Portolano",
     "Salvatore Mastrangelo"
    ],
@@ -1655,7 +1655,7 @@
    "title": "Tuning parameter selection in LASSO regression",
    "authors": [
     "Gianluca Sottile",
-    "Vito M. R. Muggeo"
+    "Vmr Muggeo"
    ],
    "venue": "",
    "year": 2016,
